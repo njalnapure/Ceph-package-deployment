@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-12 text-center mb-4">
+        <h1>Welcome to Ceph Cluster Manager</h1>
+        <p class="lead">Deploy and manage your Ceph storage clusters with ease</p>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-6">
+        <div class="card mb-4">
+            <div class="card-body">
+                <h5 class="card-title">
+                    <i data-feather="cloud"></i> Deploy Cluster
+                </h5>
+                <p class="card-text">Configure and deploy new Ceph clusters with automated validation.</p>
+                <a href="/deploy" class="btn btn-primary">Start Deployment</a>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-6">
+        <div class="card mb-4">
+            <div class="card-body">
+                <h5 class="card-title">
+                    <i data-feather="activity"></i> Monitor Status
+                </h5>
+                <p class="card-text">Monitor the health and status of your Ceph clusters in real-time.</p>
+                <a href="/monitor" class="btn btn-secondary">View Status</a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

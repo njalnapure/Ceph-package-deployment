@@ -1,0 +1,108 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-12">
+        <h2>Advanced Cluster Monitoring</h2>
+        <div class="card mb-4">
+            <div class="card-body">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <h5 class="card-title">Cluster Health</h5>
+                    <button class="btn btn-secondary btn-sm" onclick="refreshStatus()">
+                        <i data-feather="refresh-cw"></i> Refresh
+                    </button>
+                </div>
+
+                <div id="clusterStatus" class="alert alert-info">
+                    Loading cluster status...
+                </div>
+
+                <div class="row">
+                    <div class="col-md-4">
+                        <div class="card">
+                            <div class="card-body">
+                                <h6 class="card-subtitle mb-2">Monitors</h6>
+                                <div id="monitorStatus"></div>
+                                <canvas id="monitorChart" height="200"></canvas>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-4">
+                        <div class="card">
+                            <div class="card-body">
+                                <h6 class="card-subtitle mb-2">OSDs</h6>
+                                <div id="osdStatus"></div>
+                                <canvas id="osdChart" height="200"></canvas>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-4">
+                        <div class="card">
+                            <div class="card-body">
+                                <h6 class="card-subtitle mb-2">MDSs</h6>
+                                <div id="mdsStatus"></div>
+                                <canvas id="mdsChart" height="200"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Storage Usage -->
+        <div class="card mb-4">
+            <div class="card-body">
+                <h5 class="card-title">Storage Usage</h5>
+                <div class="row">
+                    <div class="col-md-6">
+                        <canvas id="storageChart" height="200"></canvas>
+                    </div>
+                    <div class="col-md-6">
+                        <div id="storageDetails" class="table-responsive">
+                            <table class="table">
+                                <thead>
+                                    <tr>
+                                        <th>Metric</th>
+                                        <th>Value</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="storageMetrics">
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Performance Metrics -->
+        <div class="card mb-4">
+            <div class="card-body">
+                <h5 class="card-title">Performance Metrics</h5>
+                <div class="row">
+                    <div class="col-md-6">
+                        <canvas id="iopsChart" height="200"></canvas>
+                    </div>
+                    <div class="col-md-6">
+                        <canvas id="latencyChart" height="200"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Alerts and Logs -->
+        <div class="card">
+            <div class="card-body">
+                <h5 class="card-title">Recent Alerts</h5>
+                <div id="alertsList" class="list-group">
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="/static/js/monitor.js"></script>
+{% endblock %}
